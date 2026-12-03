@@ -12,9 +12,19 @@ from urllib.parse import unquote, urlsplit
 LIBRARIES = {"Factorization", "HereditaryAtomicity", "UnconditionalCounterexample"}
 ROOT_FILES = {
     ".gitignore", "README.md", "THEOREMS.md", "ARXIV_THEOREMS.md", "STRICT_HIERARCHY.md", "THIRD_PARTY.md", "LICENSE",
-    "CITATION.cff", "MODULES", "check_map.py", "SECTION9.md", "check_variations.py", "lakefile.toml",
+    "MODULES", "check_map.py", "SECTION9.md", "check_variations.py", "lakefile.toml",
     "lake-manifest.json", "lean-toolchain",
 } | {f"{name}.lean" for name in LIBRARIES}
+PACKAGE_FILES = ROOT_FILES | {
+    "scripts/check_source.py", "scripts/check_modules.py", "scripts/check_prime_readme.py",
+    "scripts/check.sh", "checks/Axioms.lean",
+    "examples/Arxiv.lean", "examples/Counterexample.lean", "examples/Factorization.lean",
+    "examples/PrescribedDVR.lean", "examples/PrimeCharacteristic.lean",
+    "examples/StrictHierarchy.lean", "examples/Variations.lean",
+    "HereditaryAtomicity/PrimeCounterexample/README.md",
+    "HereditaryAtomicity/ThirdParty/RiemannRoch/README.md",
+    "HereditaryAtomicity/ThirdParty/RiemannRoch/LICENSE",
+}
 SOURCE_DIRS = LIBRARIES | {"scripts", "checks", "examples"}
 MARKERS = {
     "internal note identifier": re.compile(r"(?<![A-Za-z])(?:[A-Z]{2,6}[-–][0-9]{4}|(?:HA|GPF)[0-9]{4})"),
@@ -25,16 +35,27 @@ MARKERS = {
 MARKDOWN_LINK = re.compile(r"\[[^\]\n]*\]\(([^)\n]+)\)")
 
 
-def allowed_file(path):
-    if len(path.parts) == 1:
-        return path.name in ROOT_FILES
-    directory = path.parts[0]
-    if directory in LIBRARIES or directory in {"checks", "examples"}:
-        return path.suffix == ".lean"
-    return directory == "scripts" and path.suffix in {".py", ".sh"}
+def release_files(modules):
+    if modules != sorted(set(modules)):
+        raise ValueError("MODULES must list unique modules in sorted order")
+    names = PACKAGE_FILES.copy()
+    for module in modules:
+        parts = module.split(".")
+        if (len(parts) < 2 or parts[0] not in LIBRARIES
+                or not all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9']*", part) for part in parts)):
+            raise ValueError(f"Invalid public module name: {module!r}")
+        names.add("/".join(parts) + ".lean")
+    return names
 
 
 def source_files(root):
+    inventory = root / "MODULES"
+    if inventory.is_symlink() or not inventory.is_file():
+        raise ValueError("Missing or symlinked MODULES")
+    expected = release_files(inventory.read_text().splitlines())
+    if (root / "CITATION.cff").exists():
+        expected.add("CITATION.cff")
+    seen = set()
     for parent, directories, files in os.walk(root):
         for name in sorted(directories.copy()):
             path = Path(parent, name)
@@ -45,9 +66,13 @@ def source_files(root):
         for name in sorted(files):
             path = Path(parent, name)
             rel = path.relative_to(root)
-            if path.is_symlink() or not allowed_file(rel) or not path.is_file():
+            if path.is_symlink() or rel.as_posix() not in expected or not path.is_file():
                 raise ValueError(f"Unexpected file or symlink: {rel}")
+            seen.add(rel.as_posix())
             yield path
+    missing = expected - seen
+    if missing:
+        raise ValueError(f"Missing release files: {', '.join(sorted(missing))}")
 
 
 def check_markdown_links(root, path, text):

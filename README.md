@@ -6,6 +6,10 @@ The [Lean theorem map](lean/THEOREMS.md) links all 46 numbered results in the tw
 
 A domain is **atomic** if every nonzero nonunit is a finite product of irreducibles. It is **hereditarily atomic** if every unital subring is atomic. Coykendall, Gotti, and Hasenauer conjectured that in a hereditarily atomic domain every unital subring satisfies ACCP. [*Hereditary atomicity in integral domains*, Conjecture 6.1](https://arxiv.org/abs/2112.00264)
 
+## Counterexamples in every prime characteristic
+
+For every prime $p$, the Lean construction gives a one-dimensional integrally closed domain of characteristic $p$ whose unital subrings are all atomic, although the domain has an infinite strictly ascending chain of principal ideals. Three further constructions distinguish weak ACCP and strong atomicity in every positive finite dimension. A nonnormal curve satisfies weak ACCP in every unital subring and fails ACCP. The results README contains the precise statements, a Lean example, and the declaration names to cite. [Positive-characteristic counterexamples](lean/HereditaryAtomicity/PrimeCounterexample/README.md)
+
 ## A hereditarily atomic domain without ACCP
 
 The paper constructs an almost Dedekind domain $D$ with fraction field $\mathbb{Q}(t)$. Every unital subring of $D$ is atomic. Yet $t$ is irreducible in $D$, and the principal ideal $(t^2)$ starts an infinite strictly ascending chain. The successive ratios in this chain are multiplicatively independent modulo $\mathbb{Q}^{\times}$.
@@ -34,7 +38,7 @@ The [variations theorem map](lean/SECTION9.md) gives the Lean statements and pro
 
 ## Manuscripts and Lean proofs
 
-The November 17, 2026 manuscript edition is tagged `v1.0.0`. The Lean package is version 1.0.0 and uses the release tag `lean-v1.0.0` and Lean 4.34.1. To cite a formalized result, give the manuscript title, theorem number, and Lean release tag.
+The November 17, 2026 manuscript edition is tagged `v1.0.0`. The Lean package uses Lean 4.34.1 and is tagged `lean-v1.1.0`. To cite a manuscript result, give its title, theorem number, and Lean release tag. For a positive-characteristic result, give the package name, tag or exact Git revision, and Lean declaration name.
 
 GPT-6.2 Astra discovered the counterexample in the first manuscript, building on earlier results discovered by GPT-6 Astra, Claude Opus 5.5, and Fable 5.2. GPT-6.2 Astra also wrote the semilocal manuscript. Claude Opus 5.5 discovered its theorem on constructing a nonatomic subring containing a prescribed discrete valuation ring.
 

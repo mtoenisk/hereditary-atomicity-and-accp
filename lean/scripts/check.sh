@@ -10,3 +10,4 @@ python3 check_variations.py --lean .
 for example in examples/*.lean; do
   lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true "$example"
 done
+python3 scripts/check_prime_readme.py

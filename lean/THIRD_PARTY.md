@@ -1,4 +1,12 @@
-# Third-party dependencies
+# Third-party notices
+
+## Sources included in the package
+
+Twelve modules under `HereditaryAtomicity/ThirdParty/RiemannRoch/` come from Guanghao Li’s *Riemann–Roch for function fields*, revision `dbca5beed1da77e2ecd1eec207d0451fa57e8aa6`. They retain the upstream copyright, Apache-2.0 license, and individual modification notices. The accompanying README describes the port and the generalization of the bounded-defect theorem. [Provenance and changes](HereditaryAtomicity/ThirdParty/RiemannRoch/README.md) · [Apache-2.0 license](HereditaryAtomicity/ThirdParty/RiemannRoch/LICENSE)
+
+Three modules adapt the Bombieri–Stepanov estimates from AxiomMath/Stacks at revision `012108f61d7f92a6ffc35ec3f263b6da5d438125`, under Apache-2.0. `StepanovBasic` and `StepanovUpperBound` port the corresponding lemmas to the package namespace and toolchain. `StepanovUnequal` generalizes the upper bound to unequal factors in the Frobenius exponent. [Upstream modules](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125/StacksFrontier/NumberTheory/BombieriStepanov) · [StepanovBasic](HereditaryAtomicity/PrimeCounterexample/StepanovBasic.lean) · [StepanovUpperBound](HereditaryAtomicity/PrimeCounterexample/StepanovUpperBound.lean) · [StepanovUnequal](HereditaryAtomicity/PrimeCounterexample/StepanovUnequal.lean) · [Apache-2.0 license](HereditaryAtomicity/ThirdParty/RiemannRoch/LICENSE)
+
+## Dependencies fetched by Lake
 
 The formalization uses Lean 4.34.1 and mathlib. Lake fetches the following libraries at the revisions recorded in [the dependency manifest](lake-manifest.json). Their licenses apply to the corresponding upstream libraries.
 
